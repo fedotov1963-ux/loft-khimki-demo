@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Студия красоты «Лофт» - маникюр, педикюр, стрижки в Химках</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f4f1; --card:#ffffff; --line:#e4ded6;
+  --text:#232323; --muted:#6d675f; --accent:#d81e5b; --accent2:#8c1439;
+  --dark:#2b2b2b;
+  --radius:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{overflow-x:hidden;font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+h1,h2,h3{font-family:'Rubik',sans-serif;font-weight:700;line-height:1.2}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:2px solid var(--dark)}
+.brand{font-family:'Rubik',sans-serif;font-size:24px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.brand span{color:var(--accent)}
+.top-phone{font-size:17px;font-weight:600;color:var(--text);text-decoration:none}
+.btn{display:inline-block;padding:12px 24px;border-radius:var(--radius);background:var(--accent);color:#fff;font-weight:600;font-size:15px;text-decoration:none;border:none;cursor:pointer}
+.btn.ghost{background:transparent;border:2px solid var(--dark);color:var(--dark)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:56px 0}
+.badge{display:inline-flex;gap:8px;align-items:center;background:var(--card);border:1.5px solid var(--dark);border-radius:999px;padding:7px 14px;font-size:13.5px;color:var(--muted);margin-bottom:18px}
+.badge b{color:var(--accent)}
+.hero h1{font-size:42px;margin-bottom:14px;text-transform:uppercase}
+.hero p.lead{font-size:17px;color:var(--muted);margin-bottom:26px;max-width:520px}
+.hero-photo{border-radius:var(--radius);overflow:hidden;border:2px solid var(--dark)}
+.hero-photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#ece7e0}
+.book{background:var(--card);border:2px solid var(--dark);border-radius:var(--radius);padding:22px;margin-top:26px;max-width:520px}
+.book h3{font-size:19px;margin-bottom:14px}
+.book-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.book select,.book input{width:100%;padding:11px 12px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--text);font-size:14.5px;font-family:inherit}
+.book .full{grid-column:1/-1}
+.preview{background:var(--bg);border:1.5px dashed var(--line);border-radius:8px;padding:12px;font-size:13.5px;color:var(--muted);margin-top:12px;min-height:52px}
+.book-actions{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+h2.title{font-size:30px;margin-bottom:8px;text-transform:uppercase}
+p.sub{color:var(--muted);margin-bottom:30px;max-width:640px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:10px 18px;font-size:14.5px}
+.chip b{color:var(--accent)}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.price-card{background:var(--card);border:2px solid var(--dark);border-radius:var(--radius);padding:20px}
+.price-card h3{font-size:17px;color:var(--accent);margin-bottom:12px;text-transform:uppercase}
+.price-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.price-row:last-child{border-bottom:none}
+.price-row b{white-space:nowrap;font-weight:600}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:20px}
+.step .num{font-family:'Rubik',sans-serif;font-size:28px;font-weight:700;color:var(--accent);margin-bottom:8px}
+.step h3{font-size:16px;margin-bottom:6px}
+.step p{font-size:13.5px;color:var(--muted)}
+.photos{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ph{border-radius:10px;overflow:hidden;border:1.5px solid var(--line);background:var(--card)}
+.ph img{display:block;width:100%;aspect-ratio:4/5;object-fit:contain;background:#ece7e0}
+.promises{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.promise{border-left:3px solid var(--accent);background:var(--card);border-radius:0 10px 10px 0;padding:14px 16px;font-size:14px;color:var(--muted)}
+.promise b{display:block;color:var(--text);font-size:15px;margin-bottom:4px}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rev{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:20px;font-size:14px;color:var(--muted)}
+.rev .who{color:var(--accent2);font-weight:600;font-size:13.5px;margin-top:12px}
+.rev .date{color:var(--muted);font-size:12.5px}
+.stars{color:var(--accent);letter-spacing:2px;margin-bottom:10px}
+.faq{max-width:760px}
+.faq details{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:600;font-size:15px}
+.faq p{margin-top:10px;color:var(--muted);font-size:14px}
+.contacts{display:grid;grid-template-columns:1fr 1fr;gap:24px;background:var(--dark);color:#f3efe9;border-radius:var(--radius);padding:30px}
+.contacts h3{font-size:19px;margin-bottom:14px;color:#fff;text-transform:uppercase}
+.contacts p{margin-bottom:8px;font-size:15px;color:#cfc9c0}
+.contacts b{color:#fff}
+.socials{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+footer{border-top:2px solid var(--dark);padding:26px 0;text-align:center;color:var(--muted);font-size:13px}
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--dark);display:flex;gap:10px;justify-content:center;padding:10px;z-index:50}
+.dock a{flex:1;max-width:220px;text-align:center;padding:11px;border-radius:8px;background:#3a3a3a;color:#fff;text-decoration:none;font-size:14px;font-weight:600}
+.dock a.pri{background:var(--accent);color:#fff}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .price-grid,.reviews{grid-template-columns:1fr 1fr}
+  .steps,.promises,.photos{grid-template-columns:1fr 1fr}
+  .contacts{grid-template-columns:1fr}
+  .hero h1{font-size:28px}
+}
+@media (max-width:600px){
+  .top-phone{display:none}
+  .brand{font-size:19px}
+  .badge{white-space:normal;flex-wrap:wrap;border-radius:14px}
+  .top .btn{padding:10px 14px;font-size:13px}
+  .price-grid,.reviews,.steps,.promises,.photos{grid-template-columns:1fr}
+  .book-grid{grid-template-columns:1fr}
+  section{padding:44px 0}
+}
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <div class="brand">Лофт <span>· студия красоты</span></div>
+  <div>
+    <a class="top-phone" href="tel:+79859115530">+7 (985) 911-55-30</a>
+    <a class="btn" href="#zapis" style="margin-left:14px">Записаться</a>
+  </div>
+</header>
+
+<section class="wrap hero" id="zapis">
+  <div>
+    <div class="badge">★ <b>5,0</b> · 659 оценок на Яндекс.Картах · «Хорошее место 2026»</div>
+    <h1>Студия полного цикла на Маяковского</h1>
+    <p class="lead">Маникюр, педикюр, наращивание ногтей и стрижки в Химках. Ежедневно с 10:00 до 22:00. Можно приходить с собакой.</p>
+    <form class="book" onsubmit="return false">
+      <h3>Онлайн-запись</h3>
+      <div class="book-grid">
+        <select id="f-svc">
+          <option>Маникюр (аппаратный/комбинированный) - от 1300 ₽</option>
+          <option>Педикюр комбинированный/аппаратный - 2500 ₽</option>
+          <option>Наращивание ногтей / коррекция - 3400 ₽</option>
+          <option>Стрижка женская - 500-1500 ₽</option>
+          <option>Стрижка мужская - 700 ₽</option>
+          <option>Другое (уточню в сообщении)</option>
+        </select>
+        <select id="f-day"></select>
+        <select id="f-time">
+          <option>10:00</option><option>11:00</option><option>12:00</option><option>13:00</option>
+          <option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option>
+          <option>18:00</option><option>19:00</option><option>20:00</option><option>21:00</option>
+        </select>
+        <input id="f-name" type="text" placeholder="Ваше имя">
+        <input id="f-phone" type="tel" placeholder="Телефон +7" class="full">
+      </div>
+      <div class="preview" id="preview"></div>
+      <div class="book-actions">
+        <button class="btn" onclick="copyRequest()">Скопировать заявку</button>
+        <a class="btn ghost" href="https://t.me/loft_studio_khimki" target="_blank" rel="noopener">Написать в Telegram</a>
+        <a class="btn ghost" href="tel:+79859115530">Позвонить</a>
+      </div>
+    </form>
+  </div>
+  <div class="hero-photo"><img src="assets/hero.jpg" alt="Интерьер студии «Лофт»"></div>
+</section>
+
+<section class="wrap">
+  <h2 class="title">Что делаем</h2>
+  <p class="sub">Ногти - основное направление, плюс парикмахерский зал и уход за собой.</p>
+  <div class="chips">
+    <div class="chip"><b>Маникюр</b> · аппаратный, комбинированный, мужской, детский</div>
+    <div class="chip"><b>Педикюр</b> · комбинированный, аппаратный, мужской</div>
+    <div class="chip">Наращивание ногтей и коррекция</div>
+    <div class="chip">Дизайн ногтей любой сложности</div>
+    <div class="chip">Укрепление ногтей IBX</div>
+    <div class="chip">Женские стрижки · 500-1500 ₽</div>
+    <div class="chip">Мужские стрижки · 700 ₽</div>
+    <div class="chip">Окрашивание хной</div>
+    <div class="chip">Парафинотерапия</div>
+    <div class="chip">Подарочные сертификаты</div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 class="title">Прайс</h2>
+  <p class="sub">Цены по прайсу студии на Яндекс.Картах. Итоговая стоимость зависит от длины ногтей и сложности дизайна.</p>
+  <div class="price-grid">
+    <div class="price-card">
+      <h3>Маникюр</h3>
+      <div class="price-row"><span>Маникюр (аппаратный / комбинированный)</span><b>1300 ₽</b></div>
+      <div class="price-row"><span>Мужской маникюр</span><b>1400 ₽</b></div>
+      <div class="price-row"><span>Детский маникюр (до 14 лет)</span><b>700 ₽</b></div>
+      <div class="price-row"><span>Укрепление ногтей IBX</span><b>700 ₽</b></div>
+      <div class="price-row"><span>Лечебное покрытие витагелем</span><b>600 ₽</b></div>
+      <div class="price-row"><span>Парафинотерапия</span><b>300 ₽</b></div>
+    </div>
+    <div class="price-card">
+      <h3>Педикюр</h3>
+      <div class="price-row"><span>Педикюр комбинированный/аппаратный</span><b>2500 ₽</b></div>
+      <div class="price-row"><span>Мужской педикюр</span><b>2600 ₽</b></div>
+      <div class="price-row"><span>Дизайн френч / градиент</span><b>500 ₽</b></div>
+      <div class="price-row"><span>Дизайн "кошка" / втирка</span><b>300 ₽</b></div>
+      <div class="price-row"><span>Дизайн ногтя (1 ноготь)</span><b>50 ₽</b></div>
+      <div class="price-row"><span>Доплата за длину ногтей (св. 5 мм)</span><b>300 ₽</b></div>
+    </div>
+    <div class="price-card">
+      <h3>Ногти и стрижки</h3>
+      <div class="price-row"><span>Наращивание ногтей</span><b>от 3400 ₽</b></div>
+      <div class="price-row"><span>Коррекция наращивания</span><b>3400 ₽</b></div>
+      <div class="price-row"><span>Покрытие база-гелем</span><b>600 ₽</b></div>
+      <div class="price-row"><span>Женская стрижка</span><b>500-1500 ₽</b></div>
+      <div class="price-row"><span>Мужская стрижка</span><b>700 ₽</b></div>
+      <div class="price-row"><span>Окрашивание хной</span><b>по прайсу</b></div>
+    </div>
+  </div>
+  <p class="note">Полный прайс - на Яндекс.Картах и по телефону +7 (985) 911-55-30.</p>
+</section>
+
+<section class="wrap">
+  <h2 class="title">Первый визит - по шагам</h2>
+  <p class="sub">Как проходит запись и приём для нового гостя.</p>
+  <div class="steps">
+    <div class="step"><div class="num">1</div><h3>Записываетесь</h3><p>По телефону, в Telegram или через форму на этой странице. Выбираете мастера или просим подобрать.</p></div>
+    <div class="step"><div class="num">2</div><h3>Обсуждаете</h3><p>Показываете примеры, мастер предлагает варианты под ваши ногти, волосы и образ.</p></div>
+    <div class="step"><div class="num">3</div><h3>Работаем</h3><p>Маникюр, педикюр или стрижка - аккуратно и по времени. Стерильные инструменты.</p></div>
+    <div class="step"><div class="num">4</div><h3>Возвращаетесь</h3><p>Записываем на коррекцию и напоминаем о визите в мессенджере.</p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 class="title">Студия изнутри</h2>
+  <p class="sub">Реальные фото студии и работ мастеров.</p>
+  <div class="photos">
+    <div class="ph"><img src="assets/int-1.jpg" alt="Парикмахерское кресло"></div>
+    <div class="ph"><img src="assets/int-2.jpg" alt="Стеллаж с лаками"></div>
+    <div class="ph"><img src="assets/int-3.jpg" alt="Зал студии"></div>
+    <div class="ph"><img src="assets/work-1.jpg" alt="Маникюр - красный"></div>
+    <div class="ph"><img src="assets/work-2.jpg" alt="Маникюр - голубой"></div>
+    <div class="ph"><img src="assets/work-3.jpg" alt="Маникюр - нюдовый"></div>
+    <div class="ph"><img src="assets/work-4.jpg" alt="Маникюр - бордовый"></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 class="title">Что обещаем</h2>
+  <p class="sub">Четыре простых правила, по которым работает студия.</p>
+  <div class="promises">
+    <div class="promise"><b>Учитываем пожелания</b>Слушаем, что хотите, и помогаем с выбором цвета и дизайна.</div>
+    <div class="promise"><b>Честная цена</b>Называем стоимость до начала работы, включая дизайн и длину ногтей.</div>
+    <div class="promise"><b>Стерильность</b>Инструменты проходят обработку после каждого клиента.</div>
+    <div class="promise"><b>Стойкий результат</b>Маникюр держится долго - это подтверждают постоянные клиенты.</div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 class="title">Отзывы гостей</h2>
+  <p class="sub">Дословные отзывы с Яндекс.Карт.</p>
+  <div class="reviews">
+    <div class="rev">
+      <div class="stars">★★★★★</div>
+      «Спасибо большое мастеру Инне за такое замечательное окрашивание! В жизни выглядит очень нежно, переходы плавные, делали аиртач, но просила поменьше блонда. По времени чуть не уложились, но с учетом моего "до" - это супер крутой результат, который определенно стоит своих денег и времени!!»
+      <div class="who">Richer Www</div><div class="date">13 августа</div>
+    </div>
+    <div class="rev">
+      <div class="stars">★★★★★</div>
+      «Посетила мастера Валентину по рекомендации и осталась невероятно довольна результатом! Процедура прошла быстро и комфортно. Педикюр выполнен аккуратно, ножки выглядят идеально ухоженными и аккуратными. Отдельно хочу отметить стерильность инструментов»
+      <div class="who">Виноградова Оксана</div><div class="date">11 марта</div>
+    </div>
+    <div class="rev">
+      <div class="stars">★★★★★</div>
+      «5 звезд отдаю мастеру Татьяне, стала ее постояшкой. Всегда учитывает пожелания, помогает с выбором цвета. Маникюр держится отлично!»
+      <div class="who">Кит Кат</div><div class="date">16 июля</div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 class="title">Вопросы и ответы</h2>
+  <div class="faq">
+    <details>
+      <summary>Нужна ли предварительная запись?</summary>
+      <p>Рекомендуем записываться заранее - по телефону +7 (985) 911-55-30 или в Telegram. Так вы попадёте к нужному мастеру без ожидания.</p>
+    </details>
+    <details>
+      <summary>Сколько по времени длится маникюр?</summary>
+      <p>В среднем 1,5-2 часа в зависимости от сложности: снятие, обработка, покрытие и дизайн.</p>
+    </details>
+    <details>
+      <summary>Можно прийти с собакой?</summary>
+      <p>Да, в студии можно находиться с собакой - сообщите об этом при записи.</p>
+    </details>
+    <details>
+      <summary>Есть ли парковка и оплата картой?</summary>
+      <p>Да, рядом с домом на ул. Маяковского, 25 есть парковка. Оплата картой и наличными.</p>
+    </details>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="contacts">
+    <div>
+      <h3>Контакты</h3>
+      <p><b>Адрес:</b> Химки, ул. Маяковского, 25</p>
+      <p><b>Часы работы:</b> ежедневно 10:00 - 22:00</p>
+      <p><b>Телефон:</b> <a href="tel:+79859115530" style="color:#fff">+7 (985) 911-55-30</a></p>
+      <div class="socials">
+        <a class="btn" href="https://t.me/loft_studio_khimki" target="_blank" rel="noopener">Telegram</a>
+        <a class="btn ghost" style="border-color:#fff;color:#fff" href="https://wa.me/79859115530" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <div>
+      <h3>Как добраться</h3>
+      <p>5 минут пешком от центра Химок. Вход со стороны улицы, вывеска "Салон красоты Лофт" на первом этаже.</p>
+      <p style="margin-top:14px"><a class="btn" href="https://yandex.ru/maps/org/loft/82023933022/" target="_blank" rel="noopener">Открыть на Яндекс.Картах</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Студия красоты «Лофт», Химки · Демонстрационный сайт - показывает, как может выглядеть страница студии с онлайн-записью</div>
+</footer>
+
+<div class="dock">
+  <a class="pri" href="tel:+79859115530">Позвонить</a>
+  <a href="https://t.me/loft_studio_khimki" target="_blank" rel="noopener">Telegram</a>
+  <a href="https://wa.me/79859115530" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+<script>
+(function(){
+  var day = document.getElementById('f-day');
+  var opts = [];
+  var now = new Date();
+  for (var i = 1; i <= 7; i++) {
+    var d = new Date(now); d.setDate(now.getDate() + i);
+    var label = d.toLocaleDateString('ru-RU', {weekday:'long', day:'numeric', month:'long'});
+    opts.push('<option>' + label + '</option>');
+  }
+  day.innerHTML = opts.join('');
+  function upd(){
+    var svc = document.getElementById('f-svc').value;
+    var name = document.getElementById('f-name').value || '(имя)';
+    var phone = document.getElementById('f-phone').value || '(телефон)';
+    document.getElementById('preview').textContent =
+      'Здравствуйте! Хочу записаться: ' + svc + '. День: ' + day.value +
+      ', время: ' + document.getElementById('f-time').value + '. ' + name + ', ' + phone;
+  }
+  ['f-svc','f-day','f-time','f-name','f-phone'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', upd);
+    document.getElementById(id).addEventListener('change', upd);
+  });
+  upd();
+  window.copyRequest = function(){
+    var text = document.getElementById('preview').textContent;
+    if (navigator.clipboard) { navigator.clipboard.writeText(text); }
+    var b = document.querySelector('.book-actions .btn');
+    b.textContent = 'Скопировано - вставьте в мессенджер';
+    setTimeout(function(){ b.textContent = 'Скопировать заявку'; }, 2500);
+  };
+})();
+</script>
+</body>
+</html>
